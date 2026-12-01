@@ -39,7 +39,7 @@ jobs:
       - run: |
           bundle install
           bundle exec rake
-      - uses: rubygems/configure-rubygems-credentials@v2.1.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
       - run: gem build transcode.gemspec
       - run: gem push "transcode-$GITHUB_REF_NAME.gem"
       - env:
