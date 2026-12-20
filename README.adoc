@@ -134,7 +134,9 @@ List the audio and subtitle tracks in `[source]`:
 
 [,sh]
 ----
-transcode --dir [source] --sca
+transcode \
+  --dir [source] \
+  --sca
 ----
 
 Convert three files from `[source]` to `[destination]` with the chosen
@@ -154,14 +156,19 @@ Convert titles 1 and 3 when `[source]` holds one file or disc folder:
 
 [,sh]
 ----
-transcode --act --dir [source] --tit 1,3
+transcode \
+  --act \
+  --dir [source] \
+  --tit 1,3
 ----
 
 Extract the audio of every file in the current directory to `.mp3`:
 
 [,sh]
 ----
-transcode --act --mp3
+transcode \
+  --act \
+  --mp3
 ----
 
 == License
