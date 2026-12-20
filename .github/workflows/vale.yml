@@ -53,3 +53,4 @@ jobs:
         with:
           fail_on_error: true
           files: README.adoc
+          version: 3.32.0

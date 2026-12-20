@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Checks the tools that workflows download in run steps, since Dependabot
-# does not track them. Opens an issue when a newer release exists, unless one
-# is already open. Updating a tool also means updating its pinned SHA-256 sum.
+# Checks the tools that workflows download in run steps or pin through an
+# action's version input, since Dependabot tracks neither. Opens an issue when
+# a newer release exists, unless one is already open. Updating a tool that a
+# run step downloads also means updating its pinned SHA-256 sum.
 ---
 name: tools
 'on':
@@ -34,7 +35,7 @@ jobs:
         run: |
           while read -r wfl rep; do
             fle=.github/workflows/$wfl.yml
-            cur="v$(sed -n 's/^ *ver=//p' "$fle")"
+            cur="v$(sed -En 's/^ *(ver=|version: )//p' "$fle")"
             new="$(gh api "repos/$rep/releases" --jq '.[0].tag_name')"
             [ "$cur" = "$new" ] && continue
             ttl="ci($wfl): update $wfl from $cur to $new"
@@ -52,4 +53,6 @@ jobs:
           done <<END
           actionlint rhysd/actionlint
           conform siderolabs/conform
+          vale errata-ai/vale
+          zizmor zizmorcore/zizmor
           END

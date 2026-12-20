@@ -1,5 +1,10 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Publishes a tagged version to RubyGems through trusted publishing, which
+# needs id-token:write. Attests the gem's build provenance, which needs
+# attestations:write. Creates the GitHub release with the gem attached, which
+# needs contents:write.
 ---
 name: release
 'on':
@@ -18,8 +23,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
+      attestations: write
       contents: write
       id-token: write
+    env:
+      BUNDLE_ONLY: default
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -41,7 +49,14 @@ jobs:
           bundle exec rake
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
       - run: gem build transcode.gemspec
+      - uses: actions/attest-build-provenance@v4.2.2
+        with:
+          subject-path: transcode-${{ github.ref_name }}.gem
       - run: gem push "transcode-$GITHUB_REF_NAME.gem"
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag \
+            "transcode-$GITHUB_REF_NAME.gem"
