@@ -4,7 +4,7 @@
 name: pages
 'on':
   pull_request:
-    paths:
+    paths: &paths
       - Gemfile
       - Gemfile.lock
       - README.adoc
@@ -12,10 +12,7 @@ name: pages
       - .github/workflows/pages.yml
   push:
     branches: [master]
-    paths:
-      - README.adoc
-      - .github/pages/**
-      - .github/workflows/pages.yml
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read

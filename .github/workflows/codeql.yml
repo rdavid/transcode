@@ -20,7 +20,6 @@ name: codeql
   workflow_dispatch:
 permissions:
   contents: read
-  security-events: write
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -32,6 +31,9 @@ jobs:
         language: [actions, ruby]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
