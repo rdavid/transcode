@@ -48,7 +48,7 @@ jobs:
           bundle install
           bundle exec rake
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
-      - run: gem build transcode.gemspec
+      - run: bundle exec rake build
       - uses: actions/attest-build-provenance@v4.2.2
         with:
           subject-path: transcode-${{ github.ref_name }}.gem
