@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Checks the links in the README. The weekly schedule catches links that rot
+# without a change in the repository. The token raises the GitHub API rate
+# limit for links to GitHub.
+---
+name: lychee
+'on':
+  pull_request:
+    paths: &paths
+      - README.adoc
+      - .github/workflows/lychee.yml
+  push:
+    branches: [master]
+    paths: *paths
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  lychee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --no-progress README.adoc
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
