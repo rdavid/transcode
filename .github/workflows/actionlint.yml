@@ -27,18 +27,18 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          srv=https://github.com/rhysd/actionlint
-          ver=1.7.12
-          sum=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
-          tgz=actionlint_${ver}_linux_amd64.tar.gz
+          SRV=https://github.com/rhysd/actionlint
+          VER=1.7.12
+          SUM=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          TGZ=actionlint_${VER}_linux_amd64.tar.gz
           curl \
             --fail \
             --location \
-            --output "$tgz" \
+            --output "$TGZ" \
             --retry 3 \
             --show-error \
             --silent \
-            "$srv/releases/download/v$ver/$tgz"
-          printf '%s  %s\n' "$sum" "$tgz" | sha256sum -c -
-          tar -xzf "$tgz" actionlint
+            "$SRV/releases/download/v$VER/$TGZ"
+          printf '%s  %s\n' "$SUM" "$TGZ" | sha256sum -c -
+          tar -xzf "$TGZ" actionlint
           ./actionlint

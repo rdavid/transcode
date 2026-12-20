@@ -33,23 +33,23 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          while read -r wfl rep; do
-            fle=.github/workflows/$wfl.yml
-            cur="v$(sed -En 's/^ *(ver=|version: )//p' "$fle")"
-            new="$(gh api "repos/$rep/releases" --jq '.[0].tag_name')"
-            [ "$cur" = "$new" ] && continue
-            ttl="ci($wfl): update $wfl from $cur to $new"
-            num="$(
+          while read -r WFL REP; do
+            FLE=.github/workflows/$WFL.yml
+            CUR="v$(sed -En 's/^ *(VER=|version: )//p' "$FLE")"
+            NEW="$(gh api "repos/$REP/releases" --jq '.[0].tag_name')"
+            [ "$CUR" = "$NEW" ] && continue
+            TTL="ci($WFL): update $WFL from $CUR to $NEW"
+            NUM="$(
               gh issue list \
                 --json number \
                 --jq length \
-                --search "in:title \"$ttl\"" \
+                --search "in:title \"$TTL\"" \
                 --state open
             )"
-            [ "$num" -gt 0 ] && continue
+            [ "$NUM" -gt 0 ] && continue
             gh issue create \
-              --body "See https://github.com/$rep/releases/tag/$new." \
-              --title "$ttl"
+              --body "See https://github.com/$REP/releases/tag/$NEW." \
+              --title "$TTL"
           done <<END
           actionlint rhysd/actionlint
           conform siderolabs/conform

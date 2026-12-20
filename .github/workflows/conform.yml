@@ -39,10 +39,10 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: |
-          srv=https://github.com/siderolabs/conform
-          ver=0.1.0-alpha.33
-          sum=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
-          url=$srv/releases/download/v$ver/conform-linux-amd64
+          SRV=https://github.com/siderolabs/conform
+          VER=0.1.0-alpha.33
+          SUM=a901c01b69abf349d250acfb5bb6846300f29e343b9a6f7baf7edb22f218b098
+          URL=$SRV/releases/download/v$VER/conform-linux-amd64
           curl \
             --fail \
             --location \
@@ -50,8 +50,8 @@ jobs:
             --retry 3 \
             --show-error \
             --silent \
-            "$url"
-          printf '%s  conform\n' "$sum" | sha256sum -c -
+            "$URL"
+          printf '%s  conform\n' "$SUM" | sha256sum -c -
           chmod +x conform
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             ./conform enforce --base-branch "origin/$GITHUB_BASE_REF"
