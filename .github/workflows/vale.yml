@@ -49,7 +49,7 @@ jobs:
       - run: |
           BUNDLE_BIN="$RUNNER_TEMP/bin" bundle binstubs asciidoctor
           echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
-      - uses: errata-ai/vale-action@v3.0.0
+      - uses: errata-ai/vale-action@v3.0.1
         with:
           fail_on_error: true
           files: README.adoc
