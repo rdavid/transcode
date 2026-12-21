@@ -42,8 +42,8 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: '3.2'
           bundler-cache: true
+          ruby-version: '3.2'
       - uses: reviewdog/action-rubocop@v2.23.0
         with:
           reporter: github-pr-review

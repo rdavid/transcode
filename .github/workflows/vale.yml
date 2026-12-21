@@ -44,8 +44,8 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: '4.0'
           bundler-cache: true
+          ruby-version: '4.0'
       - run: |
           BUNDLE_BIN="$RUNNER_TEMP/bin" bundle binstubs asciidoctor
           echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"

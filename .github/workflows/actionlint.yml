@@ -40,5 +40,9 @@ jobs:
             --silent \
             "$SRV/releases/download/v$VER/$TGZ"
           printf '%s  %s\n' "$SUM" "$TGZ" | sha256sum -c -
-          tar -xzf "$TGZ" actionlint
+          tar \
+            --extract \
+            --file "$TGZ" \
+            --gzip \
+            actionlint
           ./actionlint
